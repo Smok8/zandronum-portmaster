@@ -35,9 +35,12 @@ y las capturas de la app LAN son de la propia app del port.*
 - **v6.1 local — campaña**: solitario y bots offline, una entrada
   **Zandronum**. [Post en el canal](https://t.me/smok008/464) ·
   [Release v6.1-local](https://github.com/Smok8/zandronum-portmaster/releases/tag/v6.1-local)
-- **v7 LAN — entre consolas** (paquete v7.1-lan): deathmatch FreeDM o
-  cooperativo Freedoom2 entre consolas en la misma Wi-Fi, con app para
-  crear/unirse con el mando. Trae dos entradas, **Zandronum** (solo) y
+- **v7 LAN — entre consolas y con bots** (paquete v7.1-lan):
+  deathmatch FreeDM o cooperativo Freedoom2 entre consolas en la misma
+  Wi-Fi, con app para crear/unirse con el mando. **También sirve para
+  modo con bots en solitario**: crea partida y rellénala con 0–7 bots
+  a la dificultad que quieras (DM contra ellos o coop con ellos de
+  compañeros); con dos consolas, los bots completan la partida igual. Trae dos entradas, **Zandronum** (solo) y
   **Zandronum LAN**. Si ya tienes la v6.1, instalar este encima añade la
   entrada LAN y conserva el solo; comparten la carpeta `zandronum/`, no
   son dos instalaciones independientes.
@@ -74,7 +77,8 @@ Las dos consolas en la **misma Wi-Fi**, con la edición LAN en ambas.
    (Deathmatch FreeDM o Cooperativo Freedoom2), mapa MAP01–MAP32, bots
    0–7 y su dificultad, límite de frags/tiempo en DM o dificultad del
    juego en coop, y **Crear y jugar**. Se levanta el servidor y entras a
-   jugar en esa consola.
+   jugar en esa consola. Sin segunda consola también vale: esa misma
+   partida creada con bots es el modo con bots en solitario.
 2. **Unirse**: la otra abre **Zandronum LAN → Unirse a partida**. La
    partida creada aparece sola en la lista (descubrimiento automático
    por broadcast UDP 15101); elige el mismo juego que quien crea
@@ -89,7 +93,9 @@ Sin CTF: ni FreeDM ni Freedoom2 traen mapas con banderas.
 ## 🎮 Cómo jugar en solitario
 
 - **Campaña**: Single Player (32 niveles de Freedoom Phase 2).
-- **Bots sin conexión**: Options → Multiplayer Options → Offline Skirmish.
+- **Bots sin conexión**: Options → Multiplayer Options → Offline Skirmish,
+  o con la app **Zandronum LAN → Crear partida** rellenando con 0–7 bots
+  (DM en FreeDM o coop en Freedoom2), aunque no se una ninguna consola.
 - **Modo**: edita `zandronum/modo.txt`: `freedoom2` (campaña, defecto)
   o `freedm` (mapas deathmatch).
 
