@@ -407,3 +407,11 @@ v6.1 = campaña/bots offline, enlace a /467; captura /463 y zip /465
 intactos); índice /422 con ambas entradas y Goody /306 intacto
 (44 enlaces verificados por API). Repo y release v7.1-lan
 actualizados; Taller Web con ficha de ambas ediciones.
+
+Ajuste posterior el mismo día: Smok añadió por el bot «y que tambien
+sirve para modo con bots». El texto /467 se editó en su sitio (captura
+/466 y zip /468 intactos) para dejar explícito que la edición LAN
+también sirve en solitario rellenando la partida DM/coop con 0–7 bots
+y su dificultad, además de entre dos consolas; misma aclaración en
+README/release v7.1-lan y en la ficha del Taller Web. Sin cambios de
+paquete: MD5 `70215e78502e9b411e97933432b09792`, ROCKNIX sin probar.
