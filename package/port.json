@@ -1,0 +1,30 @@
+{
+  "attr": {
+    "arch": [
+      "aarch64"
+    ],
+    "desc": "Zandronum (ARM fork) with Freedoom Phase 2 and FreeDM included, local edition v6.1: 32-level Doom-style campaign solo and offline skirmish against bots, with free-look camera, jump and crouch. Software renderer at 640x480, twin-stick controls, MIDI music through the internal OPL synth. Freedoom is BSD and Zandronum code is free, so the full game is included, no BYOF. Confirmed playing on RG40XX H/Knulli; ROCKNIX untested. No LAN entries in this edition.",
+    "genres": [
+      "action",
+      "fps"
+    ],
+    "image": {},
+    "inst": "Ready to run. Needs two analog sticks. Campaign: Single Player. Offline bots: Options > Multiplayer Options > Offline Skirmish. A confirm and open doors/use, LT jump, B back/pause, RT fire, X/Y next/previous weapon, R1 crouch, Select map, right stick aims and moves menu cursor. Please report issues with log.txt from the zandronum folder.",
+    "porter": [
+      "Smok"
+    ],
+    "reqs": [
+      "analog_2"
+    ],
+    "rtr": true,
+    "runtime": null,
+    "title": "Zandronum"
+  },
+  "items": [
+    "Zandronum.sh",
+    "zandronum"
+  ],
+  "items_opt": [],
+  "name": "zandronum.zip",
+  "version": 4
+}

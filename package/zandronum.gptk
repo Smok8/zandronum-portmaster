@@ -1,0 +1,38 @@
+# Zandronum twin-stick para gptokeyb (porter: Smok)
+# Izquierdo: moverse (WASD). Derecho: mirar / cursor de menus (raton).
+# RT disparar (clic en menus), LT saltar (Space, bind +jump), A confirmar y abrir puertas/usar (Enter, bind +use),
+# B atras/pausa (Esc), X fisico arma siguiente, Y fisico arma anterior,
+# L1 correr (Shift), R1 agacharse (Ctrl, bind +crouch), L3 usar (E), R3 fuego secundario,
+# Start menu/pausa (Esc), Select mapa (Tab), cruceta navegar menus.
+# Salir del port: Select+Start (atajo PortMaster).
+# gptokeyb nombra por posicion: a=south (rotulo B), b=east (rotulo A),
+# x=west (rotulo Y), y=north (rotulo X) en H700.
+# Por eso va cruzado: rotulo A confirma, rotulo B atras/pausa,
+# rotulo X (y) arma siguiente y rotulo Y (x) arma anterior.
+back = tab
+start = esc
+a = esc
+b = enter
+x = [
+y = ]
+l1 = shift
+l2 = space
+r1 = ctrl
+r2 = mouse_left
+l3 = e
+r3 = mouse_right
+up = up
+down = down
+left = left
+right = right
+left_analog_up = w
+left_analog_down = s
+left_analog_left = a
+left_analog_right = d
+right_analog_up = mouse_movement_up
+right_analog_down = mouse_movement_down
+right_analog_left = mouse_movement_left
+right_analog_right = mouse_movement_right
+deadzone_triggers = 3000
+mouse_scale = 1536
+mouse_delay = 5
