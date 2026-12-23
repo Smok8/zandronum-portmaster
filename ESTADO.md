@@ -5,7 +5,7 @@
   editado el mismo día con la sección «Cómo está hecho el port» y
   enlace a la edición LAN. Release `v6.1-local` con zip completo
   (28.018.308 bytes, MD5 `f82b97bb6bda15d42ab429d22e160344`).
-- **v7 LAN (entre consolas), paquete v7.1-lan**: LAN confirmada entre
+- **v7 LAN (entre consolas y modo con bots), paquete v7.1-lan**: LAN confirmada entre
   dos consolas en la misma Wi-Fi (RG40XX H/Knulli, 2026-12-23).
   Publicado en @smok008/466-468 (captura app /466, texto /467, zip
   /468); índice anclado /422 con ambas entradas. Release `v7.1-lan`
