@@ -289,8 +289,121 @@ de publicar.
 
 ## Publicación v6.1 local (2026-12-23)
 
-Música OPL confirmada en hardware en RG40XX H/Knulli. Publicado en
-@smok008/463-465 (portada /463, texto /464, zip /465), índice anclado
-/422 actualizado y repo `zandronum-portmaster` con release v6.1-local
-y zip adjunto. ROCKNIX sin probar. La LAN entre consolas sigue en
-desarrollo aparte, independiente de esta edición local.
+Smok confirmó música OPL funcionando en RG40XX H/Knulli y pidió
+publicar. Canal @smok008/463-465, índice /422 actualizado, repo
+github.com/Smok8/zandronum-portmaster con release v6.1-local y zip.
+Taller Web actualizado. LAN aparte.
+
+## v7-lan: app LÖVE de configuración LAN (2026-12-23)
+
+Smok preguntó si la v6.1 local publicada quedó preparada para
+«poner la otra app y que lance el online» y autorizó hacerla y
+probarla. Respuesta honesta: la v6.1 publicada no lleva app ni
+entradas LAN; la base era la rama LAN POC v6 (servidor dedicado,
+`-useip`, binds, `cl_startasspectator 0`) y sobre ella se monta la
+app, sin tocar lo publicado ni publicar nada nuevo.
+
+Diseño (`lanapp-src/`, `build-lan-v7.py` desde `port/`):
+
+- Dos entradas en Ports: **Zandronum** (solo, como la v6.1, con
+  música OPL `'+snd_mididevice -3'` también en esta rama) y
+  **Zandronum LAN** (app LÖVE 11.5 del runtime PortMaster, patrón
+  Barajas: botones crudos H700 A=4 B=5 Y=6 X=7 L1=8 R1=9
+  Select=10 Start=11 + hat/ejes, una sola fuente, sin shaders).
+- La app no juega: configura con el mando y sale escribiendo
+  `lan-result.txt` en su guardado
+  (`zandronum/conf-lan/love/zandronum-lan/`); `Zandronum LAN.sh`
+  lo copia a `zandronum/lan-config.txt` y delega en
+  `Zandronum.sh` con `ZAN_MODE=host|join`. Ajustes e IP persisten
+  en `lan-settings.txt`. El lanzador solo acepta valores de listas
+  cerradas/numéricos acotados de la config.
+- **Crear**: modo DM (FreeDM) o cooperativo (Freedoom2), mapa
+  MAP01–MAP32 (ambos WAD traen 32), bots 0–7 (Chubbs, Deimos,
+  Crash, Aldebaran, Procyon, Sirius, Rigel de `botinfo.txt`),
+  dificultad de bots 0–4 (`botskill`), en DM límite de frags
+  (0/10/20/30/50) y tiempo (0/5/10/15/30 min), en coop dificultad
+  del juego (`skill` 0–4). Servidor dedicado `-host 8 -private
+  -useip <IP Wi-Fi>` con `sv_broadcast 1` + cliente local a esa
+  IP, como la v6. **Sin CTF**: ni FreeDM ni Freedoom2 traen mapas
+  con banderas; no se ofrece lo que los datos no soportan.
+- **Unirse**: descubrimiento propio escuchando el broadcast UDP
+  15101 del servidor (cada segundo). El paquete va codificado
+  Huffman, así que no se parsea el contenido: basta el remitente
+  (IP y puerto del servidor) para listar y conectar con
+  `-connect <IP>:<puerto>`. El WAD (FreeDM/Freedoom2) se elige en
+  la app y debe coincidir con quien crea. Respaldo: IP guardada
+  editable con el mando (octetos, L1/R1 ±10) y conexión directa a
+  `:10666`. Sin IP en config, el lanzador cae al navegador interno
+  de la v6.
+- Parche pequeño encima de la v6.1 local o de la v6 LAN (añade la
+  entrada LAN y actualiza el lanzador; el solo queda igual). Si
+  venía de la v6 LAN hay que borrar a mano `Zandronum LAN
+  Crear.sh`/`Unirse.sh`: un zip no borra archivos. Paquete
+  completo autocontenido también, sin pisar v6 ni v6.1-local.
+- `ZAN_FULLSCREEN` (defecto 1) en el lanzador: con vídeo dummy,
+  `+fullscreen 1` segfaulta en el Oracle tras inicializar UDP
+  (bisecado contra la invocación v6; en consola va a pantalla
+  completa, confirmado en la v6.1).
+
+Pruebas en Oracle (`harness-lan.lua` + `oracle-remote-lan-v7.sh`,
+contenedor `mise-love-test:local` con mando falso, zip final):
+
+- App 21/21 PASS: menú→crear (modo coop, MAP03, bots 2, ajustes
+  guardados), B atrás, menú→unirse (UDP 15101 escuchando, partida
+  listada), edición de IP con mando, foco en la descubierta,
+  persistencia entre sesiones (modo/mapa/bots/IP de la última
+  partida), cruceta que envuelve y resultados `action=join` /
+  `action=host` correctos. Capturas en `lan-v7-shots/` (el primer
+  pase cantó valores largos envolviendo a la fila siguiente;
+  etiquetas acortadas y regresión repetida con el zip final).
+- Descubrimiento: el VPC del Oracle es 10.x y el broadcast de
+  clase A del servidor real no vuelve al mismo host (ya visto en
+  la v6), así que la llegada del anuncio se simuló con un emisor
+  UDP al 15101 desde el puerto 10666 mientras el servidor real
+  anunciaba. Probada la escucha/listado/selección de la app; el
+  anuncio real entre dos consolas en Wi-Fi 192.168.x queda para
+  hardware, igual que rótulos físicos, audio Knulli y ROCKNIX.
+- Lanzador con la config generada por la app: host DM MAP03
+  bots=2 (Chubbs/Deimos dentro, cliente autentica y entra),
+  join directo a IP contra servidor aparte (autentica y entra) y
+  host cooperativo Freedoom2 MAP01 bots=1 (entra). Validador
+  autoinstall OK en completo y parche; `port.json` version 4.
+
+- Completo: `zandronum-portmaster-v7-lan.zip`, 28.029.173 bytes,
+  MD5 `3399e338126a2ffcb44b34a8b8a684c9`.
+- Parche: `zandronum-parche-v7-lan.zip`, 15.490 bytes,
+  MD5 `d6e731bb359cd9523a089176c8e1054c`.
+- Enviado al privado del bot (parche 280, zip 281, explicación
+  282; `send-lan-v7-oracle.py`, offset 741208424 confirmado y
+  buzón vacío). Sin publicar en canal ni repo: espera prueba de
+  Smok con dos consolas en la misma Wi-Fi y su visto bueno.
+
+## Confirmación LAN y publicación v7.1-lan (2026-12-23)
+
+Smok confirmó por el bot (mensaje privado 283): «funcionaa la LAN,
+perfecto, he podido jugar con 2 consolas». LAN entre dos consolas en
+la misma Wi-Fi confirmada en Knulli (crear, descubrir, unirse y
+jugar); ROCKNIX sigue sin probar.
+
+Publicación pedida por él: editar el post v6.1 (método del port +
+aclarar que es la edición de campaña) y post nuevo de la LAN con
+guía, indicando que ambas ediciones se pueden tener instaladas.
+
+Paquete final **v7.1-lan** (`zandronum-portmaster-v7.1-lan.zip`,
+28.029.459 bytes, MD5 `70215e78502e9b411e97933432b09792`, SHA-256
+`e034b26bc8c939cf9c74c69fadfb8198f972449ce155a6216cc84ab606b96524`):
+no se reutiliza el nombre v7-lan con contenido distinto. Código,
+app LÖVE y lanzadores idénticos a la v7 probada en hardware;
+diff de entradas contra el zip v7: solo cambian `README.md` y
+`port.json` (antes «pendiente de confirmación», ahora confirmado).
+Parche equivalente `zandronum-parche-v7.1-lan.zip` (15.839 bytes,
+MD5 `6411daaf982ec9ce62878502c19d85b6`). Validador autoinstall OK;
+extracción en Oracle con `bash -n` de ambos lanzadores y
+`port.json` version 4 verificados.
+
+Canal @smok008: captura app LAN /466, texto /467, zip /468; texto
+v6.1 /464 editado en su sitio (sección «Cómo está hecho el port»,
+v6.1 = campaña/bots offline, enlace a /467; captura /463 y zip /465
+intactos); índice /422 con ambas entradas y Goody /306 intacto
+(44 enlaces verificados por API). Repo y release v7.1-lan
+actualizados; Taller Web con ficha de ambas ediciones.

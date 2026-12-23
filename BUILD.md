@@ -47,3 +47,23 @@ Script reproducible en `parches-codigo/build-oracle.sh`. Resumen:
   confirmados. ROCKNIX y LAN entre consolas sin probar en esta edición.
 
 Detalle completo por versión en [COMO-SE-HIZO.md](COMO-SE-HIZO.md).
+
+## Edición LAN v7 / paquete v7.1-lan
+
+- App LÖVE en `package-lan/lanapp/` (main.lua/conf.lua, botones crudos
+  H700, sin shaders): configura crear/unirse con el mando y escribe el
+  resultado; `Zandronum LAN.sh` delega en `Zandronum.sh` con
+  `ZAN_MODE=host|join`. Construcción en
+  `parches-codigo/build-lan-v7.py`.
+- Crear: servidor dedicado `-host 8 -private -useip <IP Wi-Fi real>`
+  con `sv_broadcast 1` + cliente local a esa IP. El `-useip` es la
+  clave: sin él, Knulli resuelve el hostname a 127.x y el broadcast
+  UDP 15101 nunca sale a la Wi-Fi. Unirse: la app escucha ese
+  broadcast y lista la partida por remitente; respaldo por IP
+  guardada editable con el mando (puerto 10666).
+- Modos: deathmatch FreeDM o cooperativo Freedoom2, MAP01–MAP32,
+  bots 0–7, límites de frags/tiempo o dificultad. Sin CTF (los WAD
+  no traen mapas con banderas).
+- v7.1-lan: mismo código/app/lanzadores que la v7 confirmada entre
+  dos consolas; solo README/port.json actualizados (diff de entradas
+  del zip: esos dos archivos). Validador autoinstall OK.

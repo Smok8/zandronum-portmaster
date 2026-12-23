@@ -6,7 +6,7 @@ Doom en la portátil, pero modernizado y sin necesitar ningún archivo comercial
 
 A diferencia del Doom clásico, aquí hay <b>cámara libre con el stick derecho, salto y agacharse</b>: se juega como un FPS moderno, pero con el alma, la velocidad y la mala leche de siempre. Render software a 640×480 y controles twin-stick pensados para la consola.
 
-Esta primera versión es <b>local</b>: campaña y bots offline. La LAN entre consolas sigue en desarrollo aparte y llegará cuando esté fina, sin mezclarla con esta.
+Esta edición <b>v6.1 es la de campaña</b>: solitario y bots offline, sin LAN. Para jugar <b>entre consolas</b> en la misma Wi-Fi está la edición LAN, que se puede instalar junto a esta: <a href="https://t.me/smok008/467">Zandronum LAN v7 para PortMaster</a>.
 
 🎮 <b>Controles</b> (rótulos físicos H700)
 
@@ -20,9 +20,11 @@ Esta primera versión es <b>local</b>: campaña y bots offline. La LAN entre con
 
 Campaña en <b>Single Player</b>. Bots sin conexión en <b>Options → Multiplayer Options → Offline Skirmish</b>. Para mapas FreeDM, cambia <code>zandronum/modo.txt</code> a <code>freedm</code>; con <code>freedoom2</code> vuelve la campaña.
 
-✅ Probado en RG40XX H con Knulli: campaña y controles confirmados en hardware. ROCKNIX sin probar todavía.
+🔧 <b>Cómo está hecho el port:</b> el Zandronum oficial no va en ARM, así que parte del fork ARM de ptitSeb compilado aarch64, con render software en C a 640×480 (sin GL ni gl4es, Doom no lo necesita), audio OpenAL en vez del FMOD propietario, la SDL 1.2 del firmware (sdl12-compat sobre SDL2), controles twin-stick con gptokeyb cruzado para los rótulos H700 y la música MIDI por el sintetizador OPL interno del motor. Freedoom/FreeDM 0.13.0 son BSD y el código de Zandronum es libre, por eso el juego va completo en el paquete, sin BYOF.
 
-Juego completo incluido, sin BYOF. Freedoom/FreeDM 0.13.0 son BSD y el código de Zandronum es libre; licencias dentro del paquete.
+✅ Probado en RG40XX H con Knulli: campaña, controles y música confirmados en hardware. ROCKNIX sin probar todavía.
+
+Juego completo incluido, sin BYOF. Licencias dentro del paquete.
 Motor: https://zandronum.com/
 Juego: https://freedoom.github.io/
 MD5: <code>f82b97bb6bda15d42ab429d22e160344</code>

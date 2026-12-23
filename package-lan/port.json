@@ -1,0 +1,31 @@
+{
+  "attr": {
+    "arch": [
+      "aarch64"
+    ],
+    "desc": "Zandronum (ARM fork) with Freedoom Phase 2 and FreeDM included, v7.1-lan edition: solo campaign and offline bots plus a LÖVE LAN app (Zandronum LAN entry) to create or join LAN games between handhelds with the gamepad: deathmatch or cooperative, map MAP01-MAP32, 0-7 bots, difficulty and frag/time limits, server discovery via UDP 15101 broadcast or saved IP. Software renderer at 640x480, twin-stick controls, MIDI music through the internal OPL synth. Freedoom is BSD and Zandronum code is free, so the full game is included, no BYOF. LAN confirmed between two handhelds on the same Wi-Fi (RG40XX H/Knulli); ROCKNIX untested. Code and app identical to the hardware-tested v7-lan; v7.1 only updates docs/metadata.",
+    "genres": [
+      "action",
+      "fps"
+    ],
+    "image": {},
+    "inst": "Ready to run. Needs two analog sticks. Solo: Zandronum. LAN: same Wi-Fi, one handheld opens Zandronum LAN, Create game, the other opens Zandronum LAN, Join game and picks the discovered game (or connects to the saved IP). A confirm and open doors/use, LT jump, B back/pause, RT fire, X/Y next/previous weapon, R1 crouch, Select map. Please report LAN results with log.txt, lan-log.txt and server-log.txt from the zandronum folder.",
+    "porter": [
+      "Smok"
+    ],
+    "reqs": [
+      "analog_2"
+    ],
+    "rtr": true,
+    "runtime": null,
+    "title": "Zandronum"
+  },
+  "items": [
+    "Zandronum.sh",
+    "Zandronum LAN.sh",
+    "zandronum"
+  ],
+  "items_opt": [],
+  "name": "zandronum.zip",
+  "version": 4
+}

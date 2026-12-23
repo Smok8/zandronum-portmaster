@@ -1,0 +1,34 @@
+👹 <b>Zandronum LAN v7 para PortMaster</b> (paquete v7.1-lan)
+
+¡La LAN funciona! 🎉 Deathmatch y cooperativo de Doom <b>entre dos consolas en la misma Wi-Fi</b>, con una app en Ports para crear o unirse a la partida con el mando, sin teclear nada raro. <b>Zandronum</b> es el motor y <b>Freedoom/FreeDM</b> el juego gratuito incluido, sin BYOF.
+
+⚔️ Esta edición es <b>solo para la LAN entre consolas</b>: <b>deathmatch en FreeDM</b> o <b>cooperativo en Freedoom2</b>, mapa MAP01–MAP32, bots 0–7 con su dificultad, límite de frags/tiempo en DM y dificultad del juego en coop. Sin CTF: estos mapas no traen banderas. La campaña en solitario y los bots offline son la <b>v6.1 local</b>: <a href="https://t.me/smok008/464">post de la edición de campaña</a>.
+
+🧩 <b>¿Se pueden tener las dos?</b> Sí. Este paquete completo trae dos entradas, <b>Zandronum</b> (solo) y <b>Zandronum LAN</b> (la app). Si ya tienes la v6.1 instalada, instalar este encima añade la entrada LAN y conserva el solo tal cual; comparten la carpeta <code>zandronum/</code>, así que no son dos instalaciones separadas, es el mismo port con la app añadida.
+
+📶 <b>Guía LAN paso a paso</b> (las dos consolas en la misma Wi-Fi, con esta edición en ambas)
+
+<b>1. Crear:</b> una consola abre <b>Zandronum LAN → Crear partida</b>, elige modo, mapa, bots y límites, y pulsa <b>Crear y jugar</b>. Se levanta el servidor y entras a jugar en esa consola.
+
+<b>2. Unirse:</b> la otra abre <b>Zandronum LAN → Unirse a partida</b>. La partida creada aparece sola en la lista (descubrimiento automático); elige el mismo juego que quien crea (FreeDM o Freedoom2) y pulsa <b>A</b> sobre la partida.
+
+<b>3. Si no aparece</b> (red de invitados o aislamiento de clientes): en la misma pantalla edita la <b>IP guardada</b> con el mando poniendo la IP de la consola que crea y pulsa <b>Conectar a la IP guardada</b>. La IP y los ajustes se guardan entre sesiones.
+
+🎮 <b>Controles</b> (rótulos físicos H700)
+
+<b>App LAN:</b> cruceta arriba/abajo elige, izquierda/derecha cambia valores, <b>A</b> confirma, <b>B</b> atrás, <b>Select+Start</b> sale. Editando la IP: izquierda/derecha cambia de octeto, arriba/abajo ±1 y <b>L1/R1</b> ±10.
+
+<b>En partida:</b> stick izquierdo moverse, stick derecho mirar, <b>RT</b> disparar, <b>R3</b> fuego secundario, <b>LT</b> saltar, <b>R1</b> agacharse manteniendo y <b>L1</b> correr.
+
+<b>Puertas y armas:</b> <b>A</b> abrir puertas / usar, <b>X</b> arma siguiente, <b>Y</b> arma anterior, <b>L3</b> usar y <b>Select</b> mapa. <b>B</b> atrás/pausa y <b>Select+Start</b> salir del port.
+
+📦 <b>Instalación:</b> copia <code>zandronum-portmaster-v7.1-lan.zip</code> en <code>ports/autoinstall</code> de la SD, abre PortMaster y se instala solo, en las dos consolas. Aparecen <b>Zandronum</b> y <b>Zandronum LAN</b>.
+
+🔧 <b>Cómo está hecho el port:</b> fork ARM de Zandronum compilado aarch64 con render software (sin GL ni gl4es), audio OpenAL, SDL 1.2 del firmware (sdl12-compat), controles twin-stick con gptokeyb y música MIDI por el sintetizador OPL interno. La app LAN es LÖVE: configura la partida y lanza el servidor dedicado con la IP Wi-Fi real de la consola, que es lo que hace que la otra la descubra.
+
+✅ <b>Confirmado entre dos consolas</b> en RG40XX H con Knulli: crear, descubrir, unirse y jugar. ROCKNIX sin probar todavía. El código y la app son los de la v7 probada en hardware; el paquete v7.1 solo actualiza la documentación que decía «pendiente de confirmación».
+
+Juego completo incluido, sin BYOF. Freedoom/FreeDM 0.13.0 son BSD y el código de Zandronum es libre; licencias dentro del paquete.
+Motor: https://zandronum.com/
+Juego: https://freedoom.github.io/
+MD5: <code>70215e78502e9b411e97933432b09792</code>
